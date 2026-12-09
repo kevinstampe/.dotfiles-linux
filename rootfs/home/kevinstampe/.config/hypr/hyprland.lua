@@ -60,7 +60,11 @@ hl.on("hyprland.start", function()
     -- (which dwindle then tiles) instead of sending notifications over dbus.
     hl.exec_cmd("swaync")
 
-    hl.exec_cmd("hypridle & hyprpaper & hyprlock")
+    hl.exec_cmd("hypridle & hyprpaper")
+    -- kevindesktop already asks for a password at its text login before Hyprland starts.
+    if not is_desktop then
+        hl.exec_cmd("hyprlock")
+    end
     hl.exec_cmd("wl-clip-persist --clipboard regular")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("udiskie -aTN")
