@@ -48,6 +48,12 @@ local menu        = "wofi -S drun -i"
 
 local btop_cmd = "~/.config/hypr/btop-launch.sh"
 
+-- kevindesktop runs a local LLM that fills the GPU's VRAM; skip GPU-heavy autostart apps there.
+local hostname_file = io.open("/etc/hostname")
+local hostname = hostname_file and hostname_file:read("*l") or ""
+if hostname_file then hostname_file:close() end
+local is_desktop = hostname == "kevindesktop"
+
 hl.on("hyprland.start", function()
     -- Notification daemon must own org.freedesktop.Notifications BEFORE the
     -- browsers start, otherwise Chromium/PWAs draw their own toplevel windows
@@ -62,9 +68,11 @@ hl.on("hyprland.start", function()
     -- Warm up the opencode background server so the TUI attaches instantly.
     hl.exec_cmd("opencode service start")
 
-    hl.exec_cmd("chromium", { workspace = "1" })
-    hl.exec_cmd("gtk-launch chrome-faolnafnngnfdaknnbpnkhgohbobgegn-Default.desktop", { workspace = "10 silent" })
-    hl.exec_cmd("gtk-launch chrome-ompifgpmddkgmclendfeacglnodjjndh-Default.desktop", { workspace = "11 silent" })
+    if not is_desktop then
+        hl.exec_cmd("chromium", { workspace = "1" })
+        hl.exec_cmd("gtk-launch chrome-faolnafnngnfdaknnbpnkhgohbobgegn-Default.desktop", { workspace = "10 silent" })
+        hl.exec_cmd("gtk-launch chrome-ompifgpmddkgmclendfeacglnodjjndh-Default.desktop", { workspace = "11 silent" })
+    end
 
     hl.exec_cmd("~/.config/hypr/waybar-launch.sh")
     hl.exec_cmd("~/.config/hypr/autoreload-waybar.sh")
@@ -78,7 +86,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("$HOME/.local/lib/import_env tmux")
     hl.exec_cmd("$HOME/.local/lib/import_env system")
     hl.exec_cmd("~/.config/hypr/lid-init.sh")
-    hl.exec_cmd(btop_cmd, { workspace = "13 silent" })
+    if not is_desktop then
+        hl.exec_cmd(btop_cmd, { workspace = "13 silent" })
+    end
 end)
 
 hl.exec_cmd("~/.config/hypr/lid-init.sh")
@@ -87,7 +97,9 @@ hl.exec_cmd("pacman -Qe > ~/dotfiles/installed-packages.txt")
 -- window, so btop is launched from hyprland.start and respawned on reload.
 -- btop-launch.sh is single-instance guarded, so reloads won't duplicate it.
 hl.on("config.reloaded", function()
-    hl.exec_cmd(btop_cmd, { workspace = "13 silent" })
+    if not is_desktop then
+        hl.exec_cmd(btop_cmd, { workspace = "13 silent" })
+    end
 end)
 
 -- React to monitor hotplug natively.
