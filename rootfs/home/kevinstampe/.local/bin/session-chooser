@@ -27,7 +27,7 @@ fi
 
 # kevindesktop runs a local LLM that needs the GPU's VRAM, so it boots to a
 # password-protected text login instead of Hyprland. Start the desktop from
-# that shell with `start-hyprland` when needed.
+# that shell with `hypr`, which stops the LLM while Hyprland runs.
 if [ "$(cat /etc/hostname 2>/dev/null)" = "kevindesktop" ]; then
     exec agreety --cmd zsh
 fi
