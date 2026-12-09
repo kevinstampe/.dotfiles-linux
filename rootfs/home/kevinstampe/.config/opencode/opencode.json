@@ -1,12 +1,46 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "github-copilot/claude-opus-5.5",
-  "small_model": "github-copilot/gpt-5-mini",
-  "enabled_providers": ["github-copilot", "openrouter"],
-  "provider": {
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "github-copilot", "effect": "allow" },
+    { "action": "provider.use", "resource": "openrouter", "effect": "allow" },
+    { "action": "provider.use", "resource": "local", "effect": "allow" }
+  ],
+  "agents": {
+    "title": {
+      "model": "github-copilot/gpt-5-mini"
+    }
+  },
+  "providers": {
     "openrouter": {
-      "options": {
+      "settings": {
         "apiKey": "{env:OPENROUTER_API_KEY}"
+      }
+    },
+    "local": {
+      "name": "Local (llama-swap)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:9292/v1"
+      },
+      "models": {
+        "qwen4": {
+          "name": "Qwen4 35B A3B (UD-Q4_K_XL)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"],
+            "reasoning": { "supported": true }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          }
+        }
       }
     }
   },
@@ -20,6 +54,11 @@
           "-y",
           "@modelcontextprotocol/server-sequential-thinking"
         ]
+      },
+      "solidcraft": {
+        "type": "local",
+        "command": ["/usr/bin/solidcraft-cli", "mcp"],
+        "disabled": true
       }
     }
   }

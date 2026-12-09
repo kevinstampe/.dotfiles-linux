@@ -5,7 +5,7 @@ Type=Application
 Name=Outlook (PWA)
 MimeType=x-scheme-handler/mailto;x-scheme-handler/chromium;
 Exec=chromium --profile-directory=Default --app-id=faolnafnngnfdaknnbpnkhgohbobgegn %U
-Icon=chrome-faolnafnngnfdaknnbpnkhgohbobgegn-Default
+Icon=/home/kevinstampe/.local/share/icons/hicolor/512x512/apps/chrome-faolnafnngnfdaknnbpnkhgohbobgegn-Default.png
 StartupWMClass=crx_faolnafnngnfdaknnbpnkhgohbobgegn
 Actions=New-event;New-message;Open-calendar
 

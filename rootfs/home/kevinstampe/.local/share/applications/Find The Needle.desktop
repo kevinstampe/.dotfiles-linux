@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Find The Needle
+Comment=Play this game on Steam
+Exec=steam steam://rungameid/5160800
+Icon=steam_icon_5160800
+Terminal=false
+Type=Application
+Categories=Game;

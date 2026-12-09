@@ -212,6 +212,53 @@ models:
       tools: true
       context: 131072
 
+  "qwen4":
+    name: "Qwen4 35B A3B (UD-Q4_K_XL)"
+    description: "Agentic coding + vision model. Gated DeltaNet + Qwen Sparse Attention, MoE 3B active of 35B, plus 20B n-gram engram."
+    # Requires llama.cpp with ggml-org/llama.cpp#33626 (qwen4 arch) - the
+    # stable llama.cpp-vulkan b10643 cannot load it; uses llama.cpp-vulkan-git.
+    #
+    # Quant choice: unsloth's UD-Q4_K_XL scores 95.0% vs 95.3% BF16, 1.000 on
+    # RULER at 32k/64k/128k. Same reasoning as coder-next: Q4 is where the
+    # quality curve flattens, and higher quants don't buy speed here.
+    #
+    # Shard 2 of 2 is the 11.5GB IQ4_NL engram (per_layer_token_embd). It is
+    # pinned to CPU and mmapped lazily so it stays out of the GPU heap and is
+    # read on demand. --load-mode mmap overrides the macro's -lm none.
+    #
+    # MTP head is embedded in every quant. Unsloth measured depth 2 as the
+    # sweet spot (~1.3x decode); depth 3+ was slower.
+    #
+    # Upstream thinking-mode sampling (model thinks by default, reasoning_effort
+    # high): temp 1.0 / top-p 0.95 / top-k 20 / min-p 0.
+    #
+    # Native context is 1M; capped at 131072 to match the other coders.
+    cmd: |
+      ${server}
+      -m /home/kevinstampe/models/Qwen4-35B-A3B-UD-Q4_K_XL/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+      --load-mode mmap
+      --lazy-mode on
+      -ot per_layer_token_embd=CPU
+      --spec-type draft-mtp
+      --spec-draft-n-max 2
+      --batch-size 2048
+      --ubatch-size 2048
+      --ctx-size 131072
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --temp 1.0
+      --top-p 0.95
+      --top-k 20
+      --min-p 0.0
+      --cache-reuse 256
+      --no-context-shift
+    ttl: 0
+    capabilities:
+      in: [text]
+      out: [text]
+      tools: true
+      context: 131072
+
   "qwen3-small":
     name: "Qwen3 4B Instruct 2507 (Q8_0)"
     description: "Small model for titles and summarization. Kept resident."
@@ -255,3 +302,4 @@ routing:
             - "glm-4.7-flash"
             - "ornith-1.5"
             - "ornith-1.5-q8"
+            - "qwen4"
