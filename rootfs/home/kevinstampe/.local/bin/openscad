@@ -1,0 +1,6 @@
+#!/bin/sh
+# OpenSCAD AppImage: X11 only, and dark via Qt's built-in KDE theme (see ~/.config/qt6ct/openscad/kdeglobals)
+unset QT_PLUGIN_PATH LD_LIBRARY_PATH
+export QT_QPA_PLATFORM=xcb QT_QPA_PLATFORMTHEME=kde KDE_SESSION_VERSION=5
+export XDG_CONFIG_DIRS="$HOME/.config/qt6ct/openscad:${XDG_CONFIG_DIRS:-/etc/xdg}"
+exec /usr/bin/openscad "$@"

@@ -70,7 +70,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("udiskie -aTN")
 
     -- Warm up the opencode background server so the TUI attaches instantly.
-    hl.exec_cmd("opencode service start")
+    hl.exec_cmd("zsh -c 'source ~/.config/zsh/secrets.zsh; opencode service start'")
 
     if not is_desktop then
         hl.exec_cmd("chromium", { workspace = "1" })
@@ -91,7 +91,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("$HOME/.local/lib/import_env system")
     hl.exec_cmd("~/.config/hypr/lid-init.sh")
     if not is_desktop then
-        hl.exec_cmd(btop_cmd, { workspace = "13 silent" })
+        hl.exec_cmd(btop_cmd .. " --refocus", { workspace = "13 silent" })
     end
 end)
 
@@ -117,7 +117,7 @@ hl.on("monitor.removed", function() hl.exec_cmd("~/.config/hypr/lid-init.sh") en
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
-hl.env("QT_QPA_PLATFORM", "wayland")
+hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_TYPE", "wayland")
@@ -143,7 +143,7 @@ hl.config({
             inactive_border = "rgba(000000dd)",
         },
 
-        resize_on_border = false,
+        resize_on_border = true,
         allow_tearing    = false,
 
         layout = "dwindle",
@@ -281,7 +281,7 @@ hl.config({
 
     xwayland = {
         force_zero_scaling   = true,
-        use_nearest_neighbor = true,
+        use_nearest_neighbor = false,
     },
 
     -- tablet: don't leave a stale pointer arrow sitting on screen after
@@ -325,8 +325,9 @@ hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("thunar"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + end", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + apostrophe", hl.dsp.exec_cmd("hyprctl reload"))
-hl.bind(mainMod .. " + SHIFT + apostrophe", hl.dsp.exit())
+-- code:48 = the physical ' key; keysym binds break when the wvkbd-dk keymap is active (it's æ there).
+hl.bind(mainMod .. " + code:48", hl.dsp.exec_cmd("hyprctl reload"))
+hl.bind(mainMod .. " + SHIFT + code:48", hl.dsp.exit())
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("chromium"))
 
 -- wifi / bluetooth TUIs (float rules match on the --class app-id)
@@ -558,6 +559,14 @@ hl.window_rule({
     match = { xwayland = true },
     min_size    = "1 1",
     no_max_size = true,
+})
+
+-- Audiotec Fischer DSP PC-Tool (wine): float all its windows. the launch screen
+-- has a fixed size, so tiling stretches it and leaves a black border.
+hl.window_rule({
+    name  = "atf-dsp-pc-tool-float",
+    match = { class = "^(atf_dsp_pc-tool_6\\.exe)$" },
+    float  = true,
 })
 
 -- JetBrains Rider (native Wayland) popups.

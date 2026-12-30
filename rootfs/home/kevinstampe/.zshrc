@@ -208,3 +208,9 @@ export PATH=/home/kevinstampe/.opencode/bin:$PATH
 _zsh_shift_enter_newline() { LBUFFER+=$'\n' }
 zle -N _zsh_shift_enter_newline
 bindkey '^[[13;2u' _zsh_shift_enter_newline
+
+# reset stuck mouse tracking on every prompt: killed tmux/ssh/app sessions can
+# leave it enabled, making raw SGR mouse sequences (e.g. 35;10;20M) spill into
+# the prompt instead of being consumed
+_zsh_reset_mouse_tracking() { printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1015l' }
+precmd_functions+=(_zsh_reset_mouse_tracking)

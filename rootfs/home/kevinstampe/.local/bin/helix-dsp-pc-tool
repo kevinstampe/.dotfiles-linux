@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Audiotec Fischer DSP PC-Tool 6 via wine (prefix: ~/.local/share/wineprefixes/helix)
+# The app only switches between two layouts: DPI < 144 is its cramped "Low DPI" layout,
+# DPI >= 144 its proper "High DPI" layout. Qt scale factors have no effect.
+# Override per launch: DPI=143 helix-dsp-pc-tool
+export WINEPREFIX="$HOME/.local/share/wineprefixes/helix"
+DPI="${DPI:-144}"
+
+# wine only reads LogPixels when its session starts. a leftover wineserver from the
+# last run keeps the old DPI, so restart it around the change (only when no PC-Tool is running).
+if ! pgrep -f 'ATF_DSP_PC-TOOL_6\.exe' >/dev/null; then
+    wineserver -k 2>/dev/null
+    wineserver -w 2>/dev/null
+    wine reg add 'HKCU\Control Panel\Desktop' /v LogPixels /t REG_DWORD /d "$DPI" /f >/dev/null 2>&1
+    wineserver -k 2>/dev/null
+    wineserver -w 2>/dev/null
+fi
+
+cd "$WINEPREFIX/drive_c/Program Files (x86)/Audiotec Fischer/ATF DSP PC-Tool 6.04" || exit 1
+exec wine ATF_DSP_PC-TOOL_6.exe "$@"

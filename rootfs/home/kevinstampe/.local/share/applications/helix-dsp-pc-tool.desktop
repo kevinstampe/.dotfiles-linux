@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DSP PC-Tool 6
+Comment=Audiotec Fischer HELIX / BRAX / MATCH DSP configuration (wine)
+Exec=/home/kevinstampe/.local/bin/helix-dsp-pc-tool
+Icon=5D8D_ATF_DSP_PC-TOOL_6.0
+Categories=AudioVideo;Audio;
+StartupWMClass=atf_dsp_pc-tool_6.exe

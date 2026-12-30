@@ -1,7 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=A Wine application
+Name=Wine Registry Editor
 MimeType=text/x-ms-regedit;
-Exec=env "WINEPREFIX=/home/kevinstampe/.wine" wine start /ProgIDOpen "regfile" %f
+Exec=env "WINEPREFIX=/home/kevinstampe/.local/share/wineprefixes/helix" wine start /ProgIDOpen "regfile" %f
 NoDisplay=true
 StartupNotify=true
+Icon=A384_regedit.0
