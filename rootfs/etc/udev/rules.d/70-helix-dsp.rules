@@ -1,0 +1,2 @@
+# HELIX V TWELVE DSP (Audiotec Fischer): stable /dev/helix-dsp for wine COM33
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2e4f", ATTRS{idProduct}=="2000", SYMLINK+="helix-dsp", GROUP="uucp", MODE="0660"

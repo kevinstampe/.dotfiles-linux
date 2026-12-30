@@ -1,11 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "github-copilot/claude-opus-5.5",
+  "model": "github-copilot/claude-opus-5.6",
   "policies": [
     { "action": "provider.use", "resource": "*", "effect": "deny" },
     { "action": "provider.use", "resource": "github-copilot", "effect": "allow" },
     { "action": "provider.use", "resource": "openrouter", "effect": "allow" },
-    { "action": "provider.use", "resource": "local", "effect": "allow" }
+    { "action": "provider.use", "resource": "kevindesktop", "effect": "allow" }
   ],
   "agents": {
     "title": {
@@ -18,16 +18,15 @@
         "apiKey": "{env:OPENROUTER_API_KEY}"
       }
     },
-    "local": {
-      "name": "Local (Caldera)",
+    "kevindesktop": {
+      "name": "kevindesktop (local Qwen4)",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
-        "baseURL": "http://127.0.0.1:8080/v1",
+        "baseURL": "https://ai.kevinstampe.dk/v1",
         "apiKey": "{file:~/.secrets/qwen4-api-key}"
       },
       "models": {
-        "qwen4": {
-          "modelID": "qwen4-35b-a3b",
+        "qwen4-35b-a3b": {
           "name": "Qwen4 35B A3B (NVFP4)",
           "capabilities": {
             "tools": true,
@@ -61,7 +60,20 @@
         "type": "local",
         "command": ["/usr/bin/solidcraft-cli", "mcp"],
         "disabled": true
+      },
+      "atlassian": {
+        "type": "remote",
+        "url": "https://mcp.atlassian.com/v1/mcp",
+        "disabled": true
       }
+    },
+    "solidcraft": {
+      "command": [
+        "/usr/bin/solidcraft-cli",
+        "mcp"
+      ],
+      "enabled": true,
+      "type": "local"
     }
   }
 }
