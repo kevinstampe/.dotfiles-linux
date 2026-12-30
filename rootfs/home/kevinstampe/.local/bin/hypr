@@ -1,0 +1,12 @@
+#!/bin/bash
+# Starts Hyprland on kevindesktop and frees the GPU first: llama-qwen4 (local
+# LLM + its web UI) is stopped while the desktop runs, and started again when
+# Hyprland exits or crashes, so the model can use all VRAM otherwise.
+
+restore() {
+    sudo systemctl start llama-qwen4
+}
+trap restore EXIT
+
+sudo systemctl stop llama-qwen4
+start-hyprland
