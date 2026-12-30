@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=The Legend of Zelda: Ocarina of Time
+Comment=Ocarina of Time via Longshot
+Exec=/home/kevinstampe/Games/play-ocarina-longshot
+Path=/home/kevinstampe/Games/Ocarina-Longshot
+Icon=/home/kevinstampe/Games/Ocarina-Longshot/data/longshot.png
+Terminal=false
+Type=Application
+Categories=Game;

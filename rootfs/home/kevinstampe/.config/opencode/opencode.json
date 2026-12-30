@@ -23,7 +23,7 @@
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "https://ai.kevinstampe.dk/v1",
-        "apiKey": "{env:QWEN4_API_KEY}"
+        "apiKey": "{file:~/.secrets/qwen4-api-key}"
       },
       "models": {
         "qwen4-35b-a3b": {

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Super Mario Odyssey
+Comment=Super Odyssey PC Recomp
+Exec=/home/kevinstampe/Games/SuperOdyssey-Recomp/run-super-odyssey.sh
+Path=/home/kevinstampe/Games/SuperOdyssey-Recomp
+Icon=/home/kevinstampe/Games/SuperOdyssey-Recomp/super-odyssey.png
+Terminal=false
+Type=Application
+Categories=Game;

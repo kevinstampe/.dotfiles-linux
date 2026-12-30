@@ -209,6 +209,9 @@ _zsh_shift_enter_newline() { LBUFFER+=$'\n' }
 zle -N _zsh_shift_enter_newline
 bindkey '^[[13;2u' _zsh_shift_enter_newline
 
+# Local secrets (not tracked in dotfiles)
+[ -f "$HOME/.secrets.zsh" ] && source "$HOME/.secrets.zsh"
+
 # reset stuck mouse tracking on every prompt: killed tmux/ssh/app sessions can
 # leave it enabled, making raw SGR mouse sequences (e.g. 35;10;20M) spill into
 # the prompt instead of being consumed
