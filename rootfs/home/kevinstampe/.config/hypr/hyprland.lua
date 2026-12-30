@@ -122,6 +122,11 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
+
+-- Render on the dGPU instead of the boot iGPU (symlink from /etc/udev/rules.d/99-dgpu.rules)
+if is_desktop then
+    hl.env("AQ_DRM_DEVICES", "/dev/dri/dgpu")
+end
 -- .NET on Linux trusts only the first CN=localhost cert it finds: TestCommon Azurite cert must come before the ASP.NET dev cert.
 hl.env("SSL_CERT_DIR", os.getenv("HOME") .. "/.local/share/test-common-trust:" .. os.getenv("HOME") .. "/.aspnet/dev-certs/trust:/etc/ssl/certs")
 hl.env("OZONE_PLATFORM", "wayland")
@@ -339,7 +344,7 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(terminal .. " --class=dev.tui.wiremix
 -- sends press and release within ~1ms - so everything is tap counting.
 hl.bind("XF86Launch3", hl.dsp.exec_cmd("~/.local/bin/side-button"), { locked = true })
 
-hl.bind(ctrl .. " + " .. secMod .. " + Q", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(ctrl .. " + " .. secMod .. " + Q", hl.dsp.exec_cmd("$HOME/.config/hypr/hyprlock-if-not-desktop"))
 
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m output --raw | swappy -f -"))
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("hyprshot -m region --raw | swappy -f -"))

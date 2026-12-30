@@ -1,0 +1,1 @@
+SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:03:00.0", ATTRS{vendor}=="0x1002", ATTRS{device}=="0x744c", ATTRS{subsystem_vendor}=="0x1eae", ATTRS{subsystem_device}=="0x7901", SYMLINK+="dri/dgpu"

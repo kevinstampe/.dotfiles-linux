@@ -2,3 +2,6 @@
 rootfs/home/kevinstampe/.config/opencode/plugins/caveman-*.js
 __pycache__/
 rootfs/home/kevinstampe/.config/opencode/service.json
+
+# IDE state
+rootfs/home/kevinstampe/.config/JetBrains/

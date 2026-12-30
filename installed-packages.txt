@@ -11,6 +11,7 @@ blueman 2.4.6-2
 bluetui 0.8.3-1
 bluez 5.88-1
 bluez-utils 5.88-1
+bolt-launcher 0.25.1-1
 bottles 2:67.7-1
 brightnessctl 0.5.1-3
 btop 1.4.8-1
@@ -19,6 +20,7 @@ cabextract 1.11-3
 clang 23.1.5-1
 cliphist 1:0.7.0-2
 clonezilla 5.21.14-1
+clpeak 3.1.1-1
 cmake 4.5.1-1
 coolercontrol-bin 5.1.0-1
 cpio 2.15-3
@@ -35,12 +37,14 @@ efibootmgr 18-4
 ethtool 1:7.2-1
 exfatprogs 1.4.5-1
 fastfetch 2.72.0-1
+faugus-launcher 2.6.5-1
 fd 10.5.2-1
 ffmpegthumbnailer 2.3.1-1
 file-roller 44.8-1
 flatpak 1:1.18.6-1
 freecad 26.3-1
 freerdp 2:3.33.1-2
+furmark 2.11.0.4-2
 fzf 0.75.0-1
 gamescope 3.17.1-1
 geekbench 7.1.0-1
@@ -79,6 +83,7 @@ liquidctl 1.16.0-1
 mesa-demos 9.0.0-7
 meson 1.12.1-2
 microsoft-azure-vpn-client-bin 3.0.0-4
+mingw-w64-gcc 16.2.0-2
 mkcert 1.4.4-3
 mokutil 0.7.2-3
 moonlight-qt 6.2.0-3
@@ -112,6 +117,7 @@ qt5-wayland 5.15.19+kde+r55-1
 qt5ct 1.9-2
 qt6-wayland 6.12.1-1
 qt6ct 0.11-10
+radicle 1.10.3-1
 rate-mirrors 0.33.0-2
 remmina 1:1.4.44-2
 rider 1:2026.3.0.2-1
@@ -140,7 +146,10 @@ ttf-nerd-fonts-symbols 3.5.1-1
 ttf-segoe-ui-variable 1.0-1
 tumbler 4.20.2-2
 udiskie 2.8.2-1
+umu-launcher 1.4.4-1
 ungoogled-chromium-bin 158.0.8127.36-5
+unigine-superposition 1.1-7
+unrar 1:7.3.3-1
 usbmuxd 1.1.1-4
 uv 0.13.13-1
 via-bin 3.0.0-0

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# kevindesktop already authenticates at its text login; keep Hyprland unlocked there.
+if [[ $(</etc/hostname) == "kevindesktop" ]]; then
+    exit 0
+fi
+
+exec hyprlock "$@"

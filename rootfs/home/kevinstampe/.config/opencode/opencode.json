@@ -19,17 +19,19 @@
       }
     },
     "local": {
-      "name": "Local (llama-swap)",
+      "name": "Local (Caldera)",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
-        "baseURL": "http://127.0.0.1:9292/v1"
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "{file:~/.secrets/qwen4-api-key}"
       },
       "models": {
         "qwen4": {
-          "name": "Qwen4 35B A3B (UD-Q4_K_XL)",
+          "modelID": "qwen4-35b-a3b",
+          "name": "Qwen4 35B A3B (NVFP4)",
           "capabilities": {
             "tools": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "output": ["text"],
             "reasoning": { "supported": true }
           },
@@ -37,7 +39,7 @@
             "reasoningField": "reasoning_content"
           },
           "limit": {
-            "context": 131072,
+            "context": 196608,
             "output": 32768
           }
         }
